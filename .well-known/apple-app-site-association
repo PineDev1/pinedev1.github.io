@@ -1,0 +1,21 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "Z46AA3VH42.com.rileystarkey.bogey"
+        ],
+        "components": [
+          {
+            "/": "/c/*",
+            "comment": "Challenge a friend links (1.4)"
+          },
+          {
+            "/": "/h/*",
+            "comment": "Hole maker codes (1.4)"
+          }
+        ]
+      }
+    ]
+  }
+}
