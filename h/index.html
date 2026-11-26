@@ -30,7 +30,10 @@
 <script>
   // With Bogey installed, iOS opens the app straight from the link and this page never shows. Otherwise the button
   // passes the code to the app through its own link scheme, and the code is shown to copy by hand.
-  var code = new URLSearchParams(location.search).get('c') || '';
+  // The code comes after '#' (never sent to the server); older links put it in '?c='.
+  var hash = location.hash.replace(/^#(c=)?/, '');
+  try { hash = decodeURIComponent(hash); } catch (e) { hash = ''; }
+  var code = hash || new URLSearchParams(location.search).get('c') || '';
   if (/^[A-Za-z0-9-]{4,600}$/.test(code)) {
     document.getElementById('open').href = 'bogey://h/' + encodeURIComponent(code);
     var el = document.getElementById('code');
